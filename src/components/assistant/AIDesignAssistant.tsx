@@ -63,7 +63,7 @@ export const AIDesignAssistant: React.FC = () => {
         sender: 'assistant',
         content: reply,
         timestamp: 'Just now',
-        suggestedActions: ['Open AI Room Studio', 'Browse Curated Products']
+        suggestedActions: ['Open AI Room Studio', 'Explore Interior Styles']
       };
 
       setMessages((prev) => [...prev, aiMsg]);
@@ -145,8 +145,8 @@ export const AIDesignAssistant: React.FC = () => {
                             if (action === 'Open AI Room Studio') {
                               setActiveView('makeover');
                               setIsOpen(false);
-                            } else if (action === 'Browse Curated Products') {
-                              setActiveView('shop');
+                            } else if (action === 'Explore Interior Styles') {
+                              setActiveView('explore');
                               setIsOpen(false);
                             } else {
                               handleSend(action);

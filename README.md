@@ -1,8 +1,8 @@
 # RoomRevive AI — Reimagine Your Space
 
-> Complete, modern, responsive AI-powered interior visualisation, room makeover, and verified furnishing marketplace SaaS platform.
+> Complete, modern, responsive AI-powered interior visualisation and intelligent room makeover recommendation platform.
 
-RoomRevive AI is an independent brand and standalone SaaS platform serving both individual consumers (B2C) seeking photorealistic room makeovers and home decor/furnishing businesses (B2B) connecting with high-intent homeowners.
+RoomRevive AI is an independent, standalone AI SaaS platform. It serves individual consumers seeking photorealistic room makeovers and intelligent recommendations for furniture, lighting, wall textures, rugs, and decor elements. RoomRevive AI provides design inspiration and advisory specifications rather than acting as a direct e-commerce shop.
 
 ---
 
@@ -16,18 +16,25 @@ RoomRevive AI is an independent brand and standalone SaaS platform serving both 
 - **Step 5: Budget Conditioning**: Direct budget tiers in INR (₹) (Under ₹5,000, ₹5k–₹15k, ₹15k–₹30k, ₹30k–₹50k, Above ₹50k, and Custom Budget) to guide accessible or luxury aesthetics.
 - **Step 6: Custom Preferences & Architectural Preservation**: Toggle to enforce architectural room layout & window positions, plus freeform instructions.
 - **Step 7: Provider-Independent AI Engine**: Integrates with Google Gemini / Imagen 3 API with reference-conditioned image prompts. Includes a transparent, clearly labeled demo mode when API keys are not provided.
-- **Step 8: Results & Split Comparison Slider**: Interactive before-and-after slider, design variation generator, high-res download, and sharing. Includes mandatory AI visual concept disclaimers.
+- **Step 8: Results & Split Comparison Slider**: Interactive before-and-after slider, design variation generator, high-res download, and sharing.
 
-### 2. 🤖 AI Design Assistant (Chatbot)
+### 2. 🛋️ "Recommended Items for Your New Room" Section
+- Automatically generated upon room makeover completion.
+- Intelligently recommends:
+  - Furniture suitable for the space (beds, sofas, tables, wardrobes).
+  - Curtains, blinds, and window draping.
+  - Wall paintings, canvas frames, and wall decor.
+  - Lamps, chandeliers, and architectural 2700K ambient lighting.
+  - Hand-knotted and flat-weave carpets & rugs.
+  - Indoor plants (biophilic accents).
+  - Space-saving storage consoles and floating ledges.
+- Shows item name, reference photo, why it suits the redesigned room, suggested material & color, estimated price range in INR (₹), recommended dimensions, and budget-friendly alternatives.
+- **Independent Advisory Disclaimer**: Prominently informs customers that RoomRevive AI provides design inspiration only, allowing them to independently purchase items from their preferred online or offline retailers.
+
+### 3. 🤖 AI Design Assistant (Chatbot)
 - Floating interactive interior design conversational assistant.
 - Understands room types, compact spaces, budget trade-offs (e.g. ₹10,000 upgrades), lighting advice, and style pairings.
-- Transparently labeled as AI recommendations with quick-action shortcuts to studio and product discovery.
-
-### 3. 🛍️ Smart Product Discovery & Verified Marketplace
-- **Zero Hallucination Policy**: Only genuine products uploaded by verified businesses or registered suppliers are shown. Never fabricates products, prices, or links.
-- Multi-dimensional filters: Category, Price tier, Location (Jaipur, Bengaluru, Gurugram, Hyderabad, Mumbai), and Style.
-- Direct Enquiry modal with contact sharing permissions.
-- Verified specifications and high-resolution product imagery.
+- Transparently labeled as AI recommendations with quick-action shortcuts to studio and style inspiration.
 
 ### 4. 🏢 B2B Business Portal & Dashboard
 - Business registration capturing name, owner, phone, email, category, address, state, city, and speciality description.

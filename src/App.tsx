@@ -4,14 +4,11 @@ import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { HomePage } from './components/home/HomePage';
 import { RoomStudio } from './components/studio/RoomStudio';
-import { ProductDiscovery } from './components/marketplace/ProductDiscovery';
 import { CustomerDashboard } from './components/dashboard/CustomerDashboard';
 import { BusinessDashboard } from './components/dashboard/BusinessDashboard';
 import { AdminDashboard } from './components/dashboard/AdminDashboard';
 import { PricingPage } from './components/pricing/PricingPage';
 import { BusinessPortalPage } from './components/business/BusinessPortalPage';
-import { EnquiryModal } from './components/marketplace/EnquiryModal';
-import { ProductDetailsModal } from './components/marketplace/ProductDetailsModal';
 import { AIDesignAssistant } from './components/assistant/AIDesignAssistant';
 import { AuthModal } from './components/auth/AuthModal';
 import { CheckCircle2 } from 'lucide-react';
@@ -37,7 +34,6 @@ const MainAppContent: React.FC = () => {
         {activeView === 'home' && <HomePage />}
         {activeView === 'makeover' && <RoomStudio />}
         {activeView === 'explore' && <RoomStudio />}
-        {activeView === 'shop' && <ProductDiscovery />}
         {activeView === 'business' && <BusinessPortalPage />}
         {activeView === 'pricing' && <PricingPage />}
         {activeView === 'customer-dashboard' && <CustomerDashboard />}
@@ -47,8 +43,6 @@ const MainAppContent: React.FC = () => {
 
       {/* Modals & Overlays */}
       <AuthModal />
-      <EnquiryModal />
-      <ProductDetailsModal />
 
       {/* Conversational AI Assistant */}
       <AIDesignAssistant />

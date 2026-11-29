@@ -42,11 +42,6 @@ export const Footer: React.FC = () => {
                 </button>
               </li>
               <li>
-                <button onClick={() => { setActiveView('shop'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white transition">
-                  Shop Curated Catalog
-                </button>
-              </li>
-              <li>
                 <button onClick={() => { setActiveView('pricing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white transition">
                   Plans & Pricing
                 </button>

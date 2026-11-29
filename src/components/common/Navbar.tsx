@@ -32,7 +32,6 @@ export const Navbar: React.FC = () => {
     { id: 'home', label: 'Home' },
     { id: 'makeover', label: 'AI Room Makeover', icon: Wand2, highlight: true },
     { id: 'explore', label: 'Explore Designs', icon: Compass },
-    { id: 'shop', label: 'Shop Products', icon: ShoppingBag },
     { id: 'business', label: 'For Businesses', icon: Briefcase },
     { id: 'pricing', label: 'Pricing', icon: CreditCard },
   ];

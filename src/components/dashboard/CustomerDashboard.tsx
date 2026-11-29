@@ -82,7 +82,6 @@ export const CustomerDashboard: React.FC = () => {
           {[
             { id: 'designs', label: 'Generated Designs', icon: Sparkles, count: generatedDesigns.length },
             { id: 'projects', label: 'Room Projects', icon: FolderOpen, count: projects.length },
-            { id: 'favourites', label: 'Saved Products', icon: Heart, count: favouriteProducts.length },
             { id: 'enquiries', label: 'My Enquiries', icon: MessageSquare, count: enquiries.length },
             { id: 'quotations', label: 'Quotations', icon: CreditCard, count: quotations.length },
             { id: 'account', label: 'Settings', icon: Settings }

@@ -67,6 +67,28 @@ export interface RoomProject {
   createdAt: string;
 }
 
+export interface AIItemRecommendation {
+  id: string;
+  name: string;
+  category:
+    | 'Furniture'
+    | 'Seating'
+    | 'Beds & Wardrobes'
+    | 'Lighting'
+    | 'Curtains & Blinds'
+    | 'Carpets & Rugs'
+    | 'Wall Art & Decor'
+    | 'Indoor Plants'
+    | 'Storage & Space Savers'
+    | 'Accessories';
+  imageUrl: string;
+  whyItSuits: string;
+  suggestedColorAndMaterial: string;
+  estimatedPriceRangeInr: string;
+  recommendedDimensions?: string;
+  budgetAlternative: string;
+}
+
 export interface GeneratedDesign {
   id: string;
   projectId: string;
@@ -83,6 +105,7 @@ export interface GeneratedDesign {
   isFavourite?: boolean;
   createdAt: string;
   disclaimer: string;
+  recommendations?: AIItemRecommendation[];
 }
 
 export interface Product {

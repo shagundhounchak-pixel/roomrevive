@@ -237,52 +237,84 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. FEATURED PRODUCTS PREVIEW */}
+      {/* 4. AI-POWERED PRODUCT & INTERIOR RECOMMENDATIONS PREVIEW */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-10 gap-4">
           <div>
-            <span className="text-xs font-semibold text-[#4E6E58] uppercase tracking-wider">
-              Direct From Sellers
-            </span>
-            <h2 className="text-3xl font-serif font-bold text-stone-900 mt-1">
-              Shop Verified Furnishings
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4E6E58]/10 text-[#4E6E58] text-xs font-semibold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5" />
+              Smart Styling Guidance
+            </div>
+            <h2 className="text-3xl font-serif font-bold text-stone-900">
+              AI Recommendations For Every Room
             </h2>
+            <p className="text-xs sm:text-sm text-stone-500 mt-1 max-w-xl">
+              Get intelligent styling advice, optimal dimensions, color pairings, and estimated costs for furniture, lighting, rugs, and decor.
+            </p>
           </div>
           <button
             onClick={() => {
-              setActiveView('shop');
+              setActiveView('makeover');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="text-xs font-semibold text-[#4E6E58] flex items-center gap-1 hover:underline"
+            className="text-xs font-semibold text-[#4E6E58] flex items-center gap-1 hover:underline shrink-0"
           >
-            <span>View Full Marketplace</span>
+            <span>Try AI Room Makeover</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.slice(0, 3).map((p) => (
+          {[
+            {
+              title: 'Low-Profile Platform Beds & Wardrobes',
+              category: 'Furniture & Sleeping',
+              img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80',
+              desc: 'Tailored to room square-footage with concealed storage options and natural oak or walnut tones.',
+              cost: '₹14,000 – ₹28,000'
+            },
+            {
+              title: 'Architectural Layered Ambient Lighting',
+              category: 'Lamps & Luminaires',
+              img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80',
+              desc: 'Brushed brass floor lamps and paper pendants casting 2700K warm diffused light.',
+              cost: '₹3,500 – ₹9,500'
+            },
+            {
+              title: 'Artisanal Jute & Hand-Knotted Wool Rugs',
+              category: 'Textiles & Floor Accents',
+              img: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80',
+              desc: 'Natural undyed fiber rugs anchoring seating arrangements and dampening room acoustics.',
+              cost: '₹5,500 – ₹14,000'
+            }
+          ].map((item, idx) => (
             <div
-              key={p.id}
-              onClick={() => setSelectedProductIdForModal(p.id)}
+              key={idx}
+              onClick={() => {
+                setActiveView('makeover');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className="bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between"
             >
               <div className="relative aspect-video">
-                <img src={p.images[0]} alt={p.name} className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 bg-stone-900/80 text-white text-[10px] px-2 py-0.5 rounded-full">
-                  {p.category}
+                <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
+                <div className="absolute top-3 left-3 bg-stone-900/80 text-white text-[10px] px-2.5 py-0.5 rounded-full font-semibold">
+                  {item.category}
                 </div>
               </div>
               <div className="p-5 space-y-2">
-                <span className="text-[10px] text-stone-400 uppercase font-semibold">
-                  {p.businessName} • {p.businessCity}
-                </span>
-                <h4 className="font-serif font-bold text-stone-900 text-base">{p.name}</h4>
-                <div className="pt-2 border-t border-stone-100 flex items-center justify-between">
-                  <span className="font-bold text-stone-900">
-                    ₹{p.priceInr.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-xs text-[#4E6E58] font-semibold">View Details &rarr;</span>
+                <h4 className="font-serif font-bold text-stone-900 text-base">{item.title}</h4>
+                <p className="text-xs text-stone-500 line-clamp-2 leading-relaxed">{item.desc}</p>
+                <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] text-stone-400 uppercase font-semibold block">
+                      Estimated Cost
+                    </span>
+                    <span className="font-serif font-bold text-stone-900 text-sm">
+                      {item.cost}
+                    </span>
+                  </div>
+                  <span className="text-xs text-[#4E6E58] font-semibold">Get Suggestions &rarr;</span>
                 </div>
               </div>
             </div>

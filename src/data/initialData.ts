@@ -238,7 +238,7 @@ export const INITIAL_PLANS: SubscriptionPlan[] = [
       '5 AI room makeover credits',
       'Standard interior styles (Modern, Minimalist)',
       'Side-by-side comparison slider',
-      'Product discovery & local seller matching',
+      'Intelligent furniture & decor recommendations',
       'Standard resolution downloads'
     ]
   },

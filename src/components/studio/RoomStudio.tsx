@@ -1,7 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import { aiStudioService } from '../../services/aiStudio';
+import { generateRoomRecommendations } from '../../services/recommendationService';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
+import { RecommendedItemsSection } from './RecommendedItemsSection';
 import {
   RoomType,
   InteriorStyle,
@@ -225,6 +227,13 @@ export const RoomStudio: React.FC = () => {
         createdAt: new Date().toISOString()
       });
 
+      const recs = generateRoomRecommendations(
+        roomType,
+        selectedStyle,
+        selectedPalette,
+        budgetValue
+      );
+
       const designObj: GeneratedDesign = {
         id: `design-${Date.now()}`,
         projectId,
@@ -241,7 +250,8 @@ export const RoomStudio: React.FC = () => {
         isFavourite: false,
         createdAt: new Date().toISOString(),
         disclaimer:
-          'AI-generated visual concepts are for interior styling guidance and may not represent exact dimensions or structural load limits.'
+          'AI-generated visual concepts are for interior styling guidance and may not represent exact dimensions or structural load limits.',
+        recommendations: recs
       };
 
       addGeneratedDesign(designObj);
@@ -896,33 +906,26 @@ export const RoomStudio: React.FC = () => {
               <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
                 <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <strong>Visual Concept Disclaimer:</strong> {generatedResult.disclaimer} Real
-                  furnishing products matching this aesthetic can be discovered in our verified
-                  merchant catalogue below.
+                  <strong>Visual Concept Disclaimer:</strong> {generatedResult.disclaimer} Review
+                  our AI-recommended styling components below to guide your sourcing.
                 </div>
               </div>
 
-              {/* Explore Matching Products CTA Banner */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-stone-900 to-stone-800 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <h4 className="font-serif font-semibold text-lg">
-                    Shop Products Matching Your {generatedResult.styleApplied} Makeover
-                  </h4>
-                  <p className="text-xs text-stone-300 mt-1">
-                    Connect directly with verified local decor manufacturers and furniture ateliers
-                    in India.
-                  </p>
-                </div>
-                <button
-                  onClick={() => {
-                    setActiveView('shop');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="bg-white text-stone-900 hover:bg-[#FAF8F5] px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition shrink-0"
-                >
-                  Explore Products
-                </button>
-              </div>
+              {/* Recommended Items for Your New Room Section */}
+              <RecommendedItemsSection
+                recommendations={
+                  generatedResult.recommendations && generatedResult.recommendations.length > 0
+                    ? generatedResult.recommendations
+                    : generateRoomRecommendations(
+                        roomType,
+                        generatedResult.styleApplied,
+                        generatedResult.colorPaletteApplied,
+                        generatedResult.budgetConsidered
+                      )
+                }
+                roomType={roomType}
+                style={generatedResult.styleApplied}
+              />
             </div>
           )}
         </div>
